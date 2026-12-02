@@ -206,84 +206,49 @@ export default function Landing() {
                 className="inline-block self-start text-xs font-semibold uppercase tracking-widest mb-4 px-3 py-1 rounded-full"
                 style={{ color: BRAND_BLUE, backgroundColor: BRAND_LIGHT }}
               >
-                Atlanta's Housing Voucher Marketplace
+                Atlanta's Housing Voucher Marketplace · Early Access
               </span>
 
               <h1
                 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-4"
                 style={{ color: BRAND_NAVY }}
               >
-                Find Your Next <br />Housing Choice Voucher (Section 8) Home
+                The Easiest Way to Fill Vacancies with Section&nbsp;8 Tenants
               </h1>
 
               <p className="text-gray-500 text-base leading-relaxed mb-7 max-w-md">
-                Verified listings from trusted landlords who accept Housing Choice Vouchers.
+                Settleed connects Atlanta landlords with pre-screened Housing Choice Voucher holders — no cold calls, no paperwork, no runaround. Free to list during Early Access.
               </p>
 
-              {/* Search + CTAs */}
+              {/* Primary CTAs — landlord first */}
               <div className="flex flex-col gap-3 w-full max-w-sm">
-                <form onSubmit={handleSearch} className="flex flex-col gap-3">
-                  <div className="flex items-center gap-2 px-4 py-3 rounded-xl border border-gray-200 bg-white focus-within:border-blue-400 transition-colors">
-                    <Search size={15} color="#9CA3AF" className="shrink-0" />
-                    <input
-                      type="text"
-                      placeholder="Neighborhood or zip code"
-                      value={location}
-                      onChange={e => setLocation(e.target.value)}
-                      className="flex-1 text-sm text-gray-700 placeholder-gray-400 outline-none bg-transparent"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="flex items-center justify-between w-full text-white font-semibold text-base px-5 py-3.5 rounded-xl hover:opacity-90 transition-opacity"
-                    style={{ backgroundColor: BRAND_BLUE }}
-                  >
-                    <span className="flex items-center gap-2">
-                      <Home size={18} />
-                      Find Housing
-                    </span>
-                    <ChevronRight size={18} />
-                  </button>
-                </form>
-
                 <Link
-                  to="/for-landlords"
-                  className="flex items-center justify-between w-full font-semibold text-base px-5 py-3.5 rounded-xl border-2 hover:bg-blue-50 transition-colors"
-                  style={{ color: BRAND_BLUE, borderColor: BRAND_BLUE, backgroundColor: 'white' }}
+                  to="/signup?role=landlord"
+                  className="flex items-center justify-between w-full text-white font-semibold text-base px-5 py-3.5 rounded-xl hover:opacity-90 transition-opacity"
+                  style={{ backgroundColor: BRAND_BLUE }}
                 >
                   <span className="flex items-center gap-2">
                     <Building2 size={18} />
-                    List My Property
+                    List My Property — It's Free
                   </span>
                   <ChevronRight size={18} />
                 </Link>
 
-                {/* Directional quick links */}
-                <div className="flex items-center gap-4 pt-1">
-                  <Link
-                    to="/signup?role=tenant"
-                    className="text-sm font-medium flex items-center gap-1 hover:underline"
-                    style={{ color: BRAND_BLUE }}
-                  >
-                    I'm a Tenant ↗
-                  </Link>
-                  <span className="text-gray-300">|</span>
-                  <Link
-                    to="/signup?role=landlord"
-                    className="text-sm font-medium flex items-center gap-1 hover:underline"
-                    style={{ color: BRAND_BLUE }}
-                  >
-                    I'm a Landlord ↗
-                  </Link>
-                  <span className="text-gray-300">|</span>
-                  <a
-                    href="mailto:ha@settleed.com"
-                    className="text-sm font-medium flex items-center gap-1 hover:underline"
-                    style={{ color: BRAND_BLUE }}
-                  >
-                    I'm an Agency ↗
-                  </a>
-                </div>
+                <Link
+                  to="/early-access"
+                  className="flex items-center justify-between w-full font-semibold text-base px-5 py-3.5 rounded-xl border-2 hover:bg-blue-50 transition-colors"
+                  style={{ color: BRAND_BLUE, borderColor: BRAND_BLUE, backgroundColor: 'white' }}
+                >
+                  <span className="flex items-center gap-2">
+                    <Home size={18} />
+                    I'm Looking for Housing
+                  </span>
+                  <ChevronRight size={18} />
+                </Link>
+
+                <p className="text-xs text-gray-400 text-center pt-1">
+                  Free during Early Access · No credit card required · Equal Housing Opportunity
+                </p>
               </div>
             </div>
           </div>

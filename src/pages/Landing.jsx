@@ -360,11 +360,11 @@ export default function Landing() {
                 ))}
               </ul>
               <Link
-                to="/signup?role=tenant"
+                to="/early-access"
                 className="inline-flex items-center gap-2 text-white font-semibold text-sm px-6 py-3 rounded-xl hover:opacity-90 transition-opacity"
                 style={{ backgroundColor: BRAND_BLUE }}
               >
-                Find My Home
+                Join the Waitlist
                 <ChevronRight size={16} />
               </Link>
             </div>
@@ -383,12 +383,13 @@ export default function Landing() {
                 For Landlords
               </p>
               <h2 className="text-2xl md:text-3xl font-bold leading-tight mb-4" style={{ color: BRAND_NAVY }}>
-                Reliable Tenants.<br />Guaranteed Income.
+                Qualified Tenants.<br />Government-Backed Rent.
               </h2>
               <p className="text-gray-500 leading-relaxed mb-6">
-                The Housing Choice Voucher program means your rent is partially or fully
-                guaranteed by the government. Settleed makes it easy to list your property
-                and connect with qualified, pre-screened tenants.
+                Housing Choice Vouchers mean the government pays a portion of your tenant's
+                rent directly to you every month. Settleed connects you with voucher-verified
+                tenants who are actively searching in Atlanta — and guides you through every
+                step from listing to lease.
               </p>
               <ul className="space-y-3 mb-8">
                 {[
@@ -519,7 +520,7 @@ export default function Landing() {
               { emoji: '💰', title: 'On-Time Payment', sub: 'HUD pays directly to you, every month' },
               { emoji: '⚡', title: 'Fast Match', sub: 'First qualified inquiry within 30 days' },
               { emoji: '✅', title: 'Simple Pricing', sub: 'One flat fee — no hidden charges' },
-              { emoji: '🚫', title: 'Cancel Anytime', sub: '30-day notice, no penalties ever' },
+              { emoji: '🚫', title: 'No Lock-In', sub: 'No contracts, no penalties, no awkward calls' },
               { emoji: '🔧', title: 'Maintenance Control', sub: 'You approve every repair cost first' },
             ].map(g => (
               <div key={g.title} className="bg-gray-50 rounded-xl p-4 text-left">
@@ -539,31 +540,75 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ── FAQ ─────────────────────────────────────────────── */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <p className="text-sm font-semibold uppercase tracking-widest mb-2 text-center" style={{ color: BRAND_BLUE }}>
+            Common Questions
+          </p>
+          <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center" style={{ color: BRAND_NAVY }}>
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-6">
+            {[
+              {
+                q: 'What is Settleed?',
+                a: 'Settleed is a housing marketplace built specifically for the Housing Choice Voucher (Section 8) program in Atlanta. Landlords list properties they\'re ready to rent to voucher holders. Tenants search, apply, and track their housing journey — all in one place.',
+              },
+              {
+                q: 'Is Settleed free?',
+                a: 'For landlords, listing a property is completely free during our Early Access period — no subscription, no setup fee, no per-listing charge. The only fees are a small service charge on tenant application payments and a flat fee if you order a background check, both shown clearly before any charge is made. For tenants, browsing and joining the waitlist is free.',
+              },
+              {
+                q: 'Is Settleed affiliated with the Atlanta Housing Authority or Georgia DCA?',
+                a: 'No. Settleed is an independent platform. We are not affiliated with, endorsed by, or operated by any housing authority. The HCV program is administered by housing authorities — Settleed helps landlords and tenants connect within that program.',
+              },
+              {
+                q: 'Do I need Section 8 experience to list on Settleed?',
+                a: 'No. Many of our landlords are renting to voucher holders for the first time. Settleed walks you through the RFTA form, the HQS inspection process, and what to expect from the housing authority — step by step.',
+              },
+              {
+                q: 'How is Settleed different from Zillow or Apartments.com?',
+                a: 'Every listing on Settleed is from a landlord who has confirmed they accept Housing Choice Vouchers. You will not find listings here that say "no Section 8." You can filter by voucher bedroom size and apply directly — no cold calls, no runaround.',
+              },
+              {
+                q: 'Can Settleed help me get a voucher or extend my search deadline?',
+                a: 'No. Vouchers are issued and managed by housing authorities. Settleed cannot help you obtain a voucher, extend a voucher expiration date, or speed up the housing authority process. If you need help with your voucher, contact your housing authority directly.',
+              },
+            ].map(({ q, a }) => (
+              <div key={q} className="bg-white rounded-xl p-5 border border-gray-100">
+                <p className="font-semibold text-gray-900 mb-2 text-sm">{q}</p>
+                <p className="text-sm text-gray-500 leading-relaxed">{a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── FINAL CTA ────────────────────────────────────────── */}
       <section className="py-16 md:py-20" style={{ backgroundColor: BRAND_NAVY }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
-            Ready to Find Your<br />Next Home?
+            Atlanta's Housing Voucher Marketplace<br />is Open
           </h2>
           <p className="text-blue-200 text-base mb-9 max-w-md mx-auto leading-relaxed">
-            Free to join. Every listing accepts Housing Choice Vouchers. Atlanta-first.
+            Free for landlords during Early Access. Every listing accepts Housing Choice Vouchers.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center w-full max-w-xs sm:max-w-none mx-auto">
             <Link
-              to="/signup?role=tenant"
+              to="/signup?role=landlord"
               className="inline-flex items-center justify-center gap-2 text-white font-semibold text-base px-8 py-3.5 rounded-xl hover:opacity-90 transition-opacity"
               style={{ backgroundColor: BRAND_BLUE }}
             >
-              <Home size={18} />
-              Find Housing
+              <Building2 size={18} />
+              List My Property Free
             </Link>
             <Link
-              to="/for-landlords"
-              className="inline-flex items-center justify-center gap-2 font-semibold text-base px-8 py-3.5 rounded-xl border-2 border-white text-white hover:bg-white transition-colors"
-              style={{ '--hover-color': BRAND_NAVY }}
+              to="/early-access"
+              className="inline-flex items-center justify-center gap-2 font-semibold text-base px-8 py-3.5 rounded-xl border-2 border-white text-white hover:bg-white hover:text-[#0D1B4B] transition-colors"
             >
-              <Building2 size={18} />
-              List My Property
+              <Home size={18} />
+              I'm Looking for Housing
             </Link>
           </div>
         </div>
@@ -596,7 +641,7 @@ export default function Landing() {
               <div>
                 <p className="font-semibold text-gray-900 mb-3">For Tenants</p>
                 <div className="flex flex-col gap-2.5 text-gray-400">
-                  <Link to="/signup?role=tenant"        className="hover:text-gray-700 transition-colors">Find Housing</Link>
+                  <Link to="/early-access"               className="hover:text-gray-700 transition-colors">Find Housing</Link>
                   <a    href="#how-it-works"             className="hover:text-gray-700 transition-colors">How It Works</a>
                   <Link to="/tools/voucher-estimator"   className="hover:text-gray-700 transition-colors">Voucher Estimator</Link>
                   <Link to={user && userRole === 'tenant' ? '/tenant/rent' : '/signup?role=tenant'} className="hover:text-gray-700 transition-colors">Pay Rent</Link>
